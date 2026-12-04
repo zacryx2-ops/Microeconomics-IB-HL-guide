@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <meta name="description" content="An interactive IB Economics HL microeconomics learning platform, mapped to Unit 2 of the syllabus.">
+  <title>Microeconomics — IB Economics HL</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="content.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to learning content</a>
+  <header class="topbar">
+    <button class="mobile-menu icon-button" id="menu-button" aria-label="Open topic navigation" aria-expanded="false">
+      <span class="menu-glyph" aria-hidden="true"></span>
+    </button>
+    <a class="brand" href="#" data-page="learn" aria-label="Microeconomics home">
+      <span class="brand-mark">μ</span>
+      <span class="brand-copy"><strong>Economics HL</strong><small>Microeconomics</small></span>
+    </a>
+    <div class="topbar-center">
+      <span class="unit-pill"><span class="unit-dot"></span> Unit 2 · IB guide 2024</span>
+      <span class="topbar-separator">/</span>
+      <span id="current-crumb">Learning notes</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="icon-button theme-button" id="theme-toggle" aria-label="Switch color theme" title="Switch color theme"><span aria-hidden="true">◐</span></button>
+      <button class="avatar-button" id="progress-button" aria-label="View learning progress"><span id="avatar-progress">0%</span></button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="side-scroll">
+        <div class="side-section">
+          <p class="side-label">Workspace</p>
+          <button class="nav-item active" data-page="learn"><span class="nav-icon">▤</span><span>Learning notes</span><kbd>01</kbd></button>
+          <button class="nav-item" data-page="diagrams"><span class="nav-icon">⌁</span><span>Diagram lab</span><kbd>02</kbd></button>
+          <button class="nav-item" data-page="cases"><span class="nav-icon">◎</span><span>Policy cases</span><kbd>03</kbd></button>
+          <button class="nav-item" data-page="concepts"><span class="nav-icon">⊙</span><span>Concept map</span><kbd>04</kbd></button>
+          <button class="nav-item" data-page="practice"><span class="nav-icon">✳</span><span>Practice bank</span><kbd>05</kbd></button>
+        </div>
+
+        <div class="side-section topic-section">
+          <div class="side-heading"><p class="side-label">Syllabus map</p><span class="side-count">12</span></div>
+          <div id="topic-nav" class="topic-nav"></div>
+        </div>
+
+        <div class="sidebar-foot">
+          <div class="study-card">
+            <div class="study-card-top"><span class="study-icon">✦</span><span>Study streak</span><b id="streak-count">0 days</b></div>
+            <p>Small, regular sessions build strong economic intuition.</p>
+            <div class="streak-dots" id="streak-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <button class="nav-item source-nav" data-page="sources"><span class="nav-icon">↗</span><span>Sources & approach</span></button>
+          <span class="side-version">IB Economics · HL focus</span>
+        </div>
+      </div>
+    </aside>
+
+    <main id="main" class="main-content" tabindex="-1">
+      <div class="mobile-topic-strip" id="mobile-topic-strip"></div>
+      <div id="page-root" aria-live="polite"></div>
+      <footer class="site-footer"><span>Built around Unit 2: Microeconomics</span><span>Content labels separate syllabus, coursebook and research</span></footer>
+    </main>
+  </div>
+  <div class="scrim" id="scrim"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="progress-dialog" class="modal">
+    <div class="modal-head"><div><span class="eyebrow">Your learning</span><h2>Progress overview</h2></div><button class="icon-button" data-close-dialog aria-label="Close">×</button></div>
+    <div id="progress-content"></div>
+    <div class="modal-actions"><button class="button button-quiet" id="reset-progress">Reset progress</button><button class="button button-dark" data-close-dialog>Keep learning</button></div>
+  </dialog>
+</body>
+</html>
